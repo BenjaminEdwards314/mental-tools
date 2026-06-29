@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2E7D9B">
+  <title>家庭关系图谱</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+  </div>
+  <div id="sparkles" class="sparkles"></div>
+
+  <main id="app">
+    <!-- 欢迎页 -->
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-content">
+        <div class="logo-bounce">
+          <span class="emoji">🏠</span>
+        </div>
+        <h1 class="title">家庭亲和度测试</h1>
+        <p class="subtitle">探索你的家庭亲和度，发现专属成长方向</p>
+        <div class="feature-tags">
+          <span class="tag">✨ 20道精选题目</span>
+          <span class="tag">📊 多维度分析</span>
+          <span class="tag">🎯 个性化建议</span>
+        </div>
+        <button id="start-btn" class="btn-primary">
+          <span>开始测试</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 说明页 -->
+    <section id="intro-screen" class="screen">
+      <div class="card glass">
+        <div class="intro-icon">🏠</div>
+        <h2>测试说明</h2>
+        <ul class="intro-list">
+          <li>
+            <span class="icon">⏱️</span>
+            <div>
+              <strong>预计耗时</strong>
+              <p>约 3-5 分钟，请保持专注</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🤔</span>
+            <div>
+              <strong>如实作答</strong>
+              <p>没有对错之分，选择最符合你的选项</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🔒</span>
+            <div>
+              <strong>隐私保护</strong>
+              <p>测试结果仅用于本次分析，不会上传服务器</p>
+            </div>
+          </li>
+        </ul>
+        <label class="consent">
+          <input type="checkbox" id="consent-check">
+          <span>我已了解测试说明，并同意进行测评</span>
+        </label>
+        <button id="begin-btn" class="btn-primary">
+          开始答题
+        </button>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <button id="back-btn" class="btn-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="progress-wrapper">
+          <div class="progress-info">
+            <span id="progress-text">1 / 20</span>
+            <span id="progress-percent">5%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div id="question-card" class="question-card glass">
+          <div class="question-number" id="question-number">QUESTION 01</div>
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options" class="options"></div>
+        </div>
+      </div>
+
+      <div class="quiz-tip">
+        <span id="tip-text">💡 小贴士：选择第一反应，不必过度思考</span>
+      </div>
+    </section>
+
+    <!-- 加载页 -->
+    <section id="loading-screen" class="screen">
+      <div class="loading-content">
+        <div class="brain-animation">
+          <span class="brain-emoji">🏠</span>
+          <div class="pulse-rings">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+          </div>
+        </div>
+        <h2>正在分析你的测评画像</h2>
+        <p id="loading-text">计算维度得分...</p>
+        <div class="loading-progress">
+          <div id="loading-bar" class="loading-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="result-screen" class="screen">
+      <div class="result-header">
+        <h2>你的测评报告</h2>
+        <p id="result-date"></p>
+      </div>
+
+      <div class="result-card glass">
+        <div class="score-section">
+          <div class="score-ring">
+            <svg class="score-svg" viewBox="0 0 120 120">
+              <circle class="score-bg" cx="60" cy="60" r="54"/>
+              <circle id="score-circle" class="score-circle" cx="60" cy="60" r="54"/>
+            </svg>
+            <div class="score-content">
+              <span id="score-value" class="score-value">0</span>
+              <span class="score-unit">分</span>
+            </div>
+          </div>
+          <div class="score-info">
+            <h3 id="level-title">加载中...</h3>
+            <p id="level-desc">正在生成评价...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card glass">
+        <h3 class="section-title">📊 维度雷达</h3>
+        <div id="radar-chart" class="radar-chart"></div>
+      </div>
+
+      <div class="result-card glass">
+        <h3 class="section-title">🔍 维度详解</h3>
+        <div id="dimension-cards" class="dimension-cards"></div>
+      </div>
+
+      <div class="result-card glass">
+        <h3 class="section-title">💡 成长建议</h3>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="restart-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          再测一次
+        </button>
+        <button id="share-btn" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+          </svg>
+          分享结果
+        </button>
+      </div>
+
+      <div id="share-modal" class="share-modal">
+        <div class="share-content glass">
+          <h3>🎉 分享你的测评报告</h3>
+          <p id="share-text"></p>
+          <button id="close-share" class="btn-primary">知道了</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

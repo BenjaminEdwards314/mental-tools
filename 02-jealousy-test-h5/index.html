@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7B5EA7">
+  <title>嫉妒指数测试 Jealousy Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+  </div>
+  <div id="sparkles" class="sparkles"></div>
+
+  <main id="app">
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-content">
+        <div class="logo-bounce"><span class="emoji">🍋</span></div>
+        <h1 class="title">嫉妒指数测试</h1>
+        <p class="subtitle">看见羡慕背后的力量，读懂你的情绪图谱</p>
+        <div class="feature-tags">
+          <span class="tag">✨ 20 道心理题目</span>
+          <span class="tag">📊 三维雷达分析</span>
+          <span class="tag">🎯 专属调节建议</span>
+        </div>
+        <button id="start-btn" class="btn-primary">
+          <span>开始探索</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="intro-screen" class="screen">
+      <div class="card glass tilt-card">
+        <div class="intro-icon">🍋</div>
+        <h2>测试说明</h2>
+        <ul class="intro-list">
+          <li>
+            <span class="icon">⏱️</span>
+            <div><strong>预计耗时</strong><p>约 3-5 分钟，请凭第一反应作答</p></div>
+          </li>
+          <li>
+            <span class="icon">🎭</span>
+            <div><strong>没有对错</strong><p>嫉妒可能是动力，也可能是压力信号</p></div>
+          </li>
+          <li>
+            <span class="icon">🔒</span>
+            <div><strong>隐私保护</strong><p>答案仅在本地计算，不会上传服务器</p></div>
+          </li>
+        </ul>
+        <label class="consent">
+          <input type="checkbox" id="consent-check">
+          <span>我已了解测试说明，并同意进行测评</span>
+        </label>
+        <button id="begin-btn" class="btn-primary">开始答题</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <button id="back-btn" class="btn-back" aria-label="上一题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="progress-wrapper">
+          <div class="progress-info">
+            <span id="progress-text">1 / 20</span>
+            <span id="progress-percent">5%</span>
+          </div>
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div id="question-card" class="question-card glass">
+          <div class="question-number" id="question-number">QUESTION 01</div>
+          <div class="question-dim" id="question-dim">良性嫉妒</div>
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options" class="options"></div>
+        </div>
+      </div>
+
+      <div class="quiz-tip"><span id="tip-text">💡 小贴士：选择第一反应，不必过度思考</span></div>
+    </section>
+
+    <section id="loading-screen" class="screen">
+      <div class="loading-content">
+        <div class="brain-animation">
+          <span class="brain-emoji">🧠</span>
+          <div class="pulse-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+        </div>
+        <h2>正在分析你的嫉妒图谱</h2>
+        <p id="loading-text">计算三维度得分...</p>
+        <div class="loading-progress"><div id="loading-bar" class="loading-bar"></div></div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="result-header">
+        <h2>你的嫉妒报告</h2>
+        <p id="result-date"></p>
+      </div>
+
+      <div class="result-card glass tilt-card">
+        <div class="score-section">
+          <div class="score-ring">
+            <svg class="score-svg" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7B5EA7"/>
+                  <stop offset="100%" stop-color="#E8844A"/>
+                </linearGradient>
+              </defs>
+              <circle class="score-bg" cx="60" cy="60" r="54"/>
+              <circle id="score-circle" class="score-circle" cx="60" cy="60" r="54"/>
+            </svg>
+            <div class="score-content"><span id="score-value" class="score-value">0</span><span class="score-unit">分</span></div>
+          </div>
+          <div class="score-info">
+            <h3 id="level-title">加载中...</h3>
+            <p id="level-desc">正在生成评价...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card glass tilt-card">
+        <h3 class="section-title">📊 三维嫉妒雷达</h3>
+        <canvas id="radar-chart" class="radar-chart" width="320" height="280"></canvas>
+      </div>
+
+      <div class="result-card glass tilt-card">
+        <h3 class="section-title">🔍 维度详解</h3>
+        <div id="dimension-cards" class="dimension-cards"></div>
+      </div>
+
+      <div class="result-card glass tilt-card">
+        <h3 class="section-title">💡 调节建议</h3>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <p class="disclaimer">本测试仅供参考，不构成医学诊断。如有持续心理困扰，建议咨询专业心理咨询师。</p>
+
+      <div class="result-actions">
+        <button id="restart-btn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          再测一次
+        </button>
+        <button id="share-btn" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+          </svg>
+          分享结果
+        </button>
+      </div>
+
+      <div id="share-modal" class="share-modal">
+        <div class="share-content glass">
+          <h3>🎉 分享你的嫉妒报告</h3>
+          <p id="share-text"></p>
+          <button id="close-share" class="btn-primary">知道了</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
